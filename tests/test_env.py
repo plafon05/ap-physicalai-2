@@ -27,7 +27,7 @@ def test_env_loads(env):
 
 
 def test_observation_size(env):
-    """Размер наблюдений — целое число > 0."""
+    """Размер наблюдений - целое число > 0."""
     obs_size = env.observation_size
     if isinstance(obs_size, dict):
         assert "state" in obs_size

@@ -1,6 +1,6 @@
 """Общий конфиг среды и RSL-RL для PandaPickCube.
 
-Импортируется из train.py и inference.py — изменения здесь
+Импортируется из train.py и inference.py - изменения здесь
 автоматически применяются к обоим скриптам.
 """
 
@@ -19,7 +19,7 @@ def build_runner_cfg(obs_size) -> dict:
     """Строит конфиг OnPolicyRunner для RSL-RL 3.x.
 
     Args:
-        obs_size: raw_env.observation_size — int или dict (асимметричные obs).
+        obs_size: raw_env.observation_size - int или dict (асимметричные obs).
 
     Returns:
         Словарь, готовый для передачи в OnPolicyRunner(..., train_cfg=...).

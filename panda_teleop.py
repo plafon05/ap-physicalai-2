@@ -42,10 +42,10 @@ else:
     mujoco.mj_resetData(model, data)
 
 print(f"Сцена «{ENV_NAME}» (MuJoCo Playground).")
-print("  Ctrl+M  — слайдеры управления суставами руки")
-print("  Ctrl+R  — сброс позы")
-print("  Пробел  — пауза")
-print("  Esc     — выход")
+print("  Ctrl+M  - слайдеры управления суставами руки")
+print("  Ctrl+R  - сброс позы")
+print("  Пробел  - пауза")
+print("  Esc     - выход")
 print()
 
 with mujoco.viewer.launch_passive(model, data) as viewer:

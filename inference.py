@@ -45,13 +45,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=42,
                         help="Random seed (default: 42)")
     parser.add_argument("--cube_x", type=float, default=None,
-                        help="Начальная позиция куба по оси X (по умолчанию — случайная)")
+                        help="Начальная позиция куба по оси X (по умолчанию - случайная)")
     parser.add_argument("--cube_y", type=float, default=None,
-                        help="Начальная позиция куба по оси Y (по умолчанию — случайная)")
+                        help="Начальная позиция куба по оси Y (по умолчанию - случайная)")
     parser.add_argument("--obs_noise", type=float, default=0.0,
                         help="Стандартное отклонение гауссовского шума, "
                              "добавляемого к наблюдениям на каждом шаге "
-                             "(имитация шума сенсоров; по умолчанию 0.0 — без шума)")
+                             "(имитация шума сенсоров; по умолчанию 0.0 - без шума)")
     return parser.parse_args()
 
 
@@ -75,8 +75,8 @@ def _cube_z(state) -> float:
 
 
 def _box_pos(state) -> np.ndarray:
-    # Куб — freejoint после 9 DOF руки (7 arm + 2 gripper);
-    # qpos[9:12] — это его x, y, z.
+    # Куб - freejoint после 9 DOF руки (7 arm + 2 gripper);
+    # qpos[9:12] - это его x, y, z.
     qpos = state.data.qpos
     return np.array([
         float(qpos[..., 9]),
@@ -125,7 +125,7 @@ def build_runner(checkpoint_path: str, device: str) -> OnPolicyRunner:
 def _override_cube_pos(state, cube_x, cube_y):
     """Переопределяет начальную позицию куба в состоянии среды.
 
-    Куб — freejoint после 9 DOF руки (7 arm + 2 gripper).
+    Куб - freejoint после 9 DOF руки (7 arm + 2 gripper).
     qpos индексы: 9 = x, 10 = y.
     """
     qpos = state.data.qpos
@@ -175,7 +175,7 @@ def rollout_single_episode(env, policy, rng, episode_length, is_dict_obs,
 
 
 def run_interactive(env, policy, args, env_cfg, is_dict_obs):
-    """Интерактивный режим — рендер через mujoco.viewer (видно через VNC)."""
+    """Интерактивный режим - рендер через mujoco.viewer (видно через VNC)."""
     import time
 
     mj_model = env.mj_model

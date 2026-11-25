@@ -59,7 +59,7 @@ else
   IMAGE="mujoco-vnc-cpu"
   DOCKERFILE="Dockerfile.cpu"
   CONTAINER="mujoco-sim-cpu"
-  echo "==> Режим без GPU (CPU-образ). Все команды python3 / pytest — только внутри контейнера."
+  echo "==> Режим без GPU (CPU-образ). Все команды python3 / pytest - только внутри контейнера."
   echo "==> Обучение с GPU: Google Colab (train.ipynb) или машина с NVIDIA + ./scripts/run_container.sh --gpu"
 fi
 
@@ -76,7 +76,7 @@ print_connect_info() {
   echo "  VNC готов!"
   echo "════════════════════════════════════════════════════════════"
   echo ""
-  echo "  Docker Desktop (macOS / Windows): порты проброшены на хост — откройте:"
+  echo "  Docker Desktop (macOS / Windows): порты проброшены на хост - откройте:"
   echo "    noVNC:       http://localhost:6080/vnc.html"
   echo "    VNC-клиент:  localhost:5900"
   echo ""
@@ -122,7 +122,7 @@ fi
 
 echo "==> Запускаю новый контейнер ${CONTAINER}..."
 # На Linux используем --network host: порты доступны напрямую, DNS работает корректно.
-# На macOS/Windows Docker Desktop не поддерживает host network — используем -p.
+# На macOS/Windows Docker Desktop не поддерживает host network - используем -p.
 if [ "$(uname -s)" = "Linux" ]; then
   NETWORK_ARGS="--network host"
   PORT_ARGS=""

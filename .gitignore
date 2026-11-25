@@ -210,3 +210,7 @@ __marimo__/
 logs/
 *.mp4
 *.pt
+
+# Final artifacts for Practice 2
+!results/colab/checkpoints/**/*.pt
+!results/colab/videos/*.mp4
