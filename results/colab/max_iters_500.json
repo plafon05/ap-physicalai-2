@@ -1,0 +1,160 @@
+{
+  "experiment": "max_iters_500",
+  "execution_environment": "Google Colab",
+  "environment": "PandaPickCube",
+  "source_notebook": "max_iters_500.ipynb",
+  "code_changes": "EXP_NAME = \"max_iters_500\"\nNUM_ENVS = 4096\nMAX_ITERS = 500",
+  "training_command": null,
+  "training_entry_point": "Ячейка обучения в Colab, логика train.py встроена в ноутбук.",
+  "changed_parameter": "MAX_ITERS",
+  "baseline_value": 1001,
+  "experiment_value": 500,
+  "device": "cuda:0",
+  "num_envs": 4096,
+  "max_iters": 500,
+  "training_seed": 1,
+  "resume": null,
+  "reward_weight_overrides_in_training_cell": {},
+  "reward_weights_recorded_in_log": null,
+  "training_completed": true,
+  "last_logged_iteration": 499,
+  "total_environment_steps": 81920000,
+  "final_training_mean_reward": 1220.09,
+  "training_time_seconds": 2289,
+  "training_time_minutes_reported": 38.1,
+  "delta_training_mean_reward": -169.35,
+  "delta_training_mean_reward_percent": -12.19,
+  "delta_training_time_seconds": -2206,
+  "delta_training_time_percent": -49.08,
+  "evaluation_episodes": 10,
+  "successes": 8,
+  "success_rate": 0.8,
+  "behavior_from_log": "По логу куб поднят выше порога 0,2 м во всех 10 эпизодах. Доставка успешна в 8 эпизодах. В эпизодах 4 и 8 итоговое расстояние до цели составило 0,100 и 0,052 м.",
+  "visual_observation": "В трёх демонстрационных эпизодах рука опускает захват к кубу, захватывает его, поднимает и перемещает к красной целевой области. В конце эпизодов удерживает куб в поднятом положении.",
+  "training_log": "console/train_max_iters_500.txt",
+  "inference_log": "console/inference_max_iters_500_gpu.txt",
+  "comparison_note": "Сокращение числа итераций с 1001 до 500 сопровождалось снижением финального mean_reward с 1389,44 до 1220,09 (на 12,19%), SR с 10/10 до 8/10 (на 20 процентных пунктов) и времени с 4495 до 2289 с (на 49,08%). Захватов в обоих прогонах 10/10. Обе метрики изменились согласованно, что соответствует гипотезе для данного сравнения. Оценка SR выполнена по 10 эпизодам.",
+  "checkpoint_evaluated": "logs/colab/max_iters_500/model_499.pt",
+  "inference_command": "python3 inference.py --checkpoint logs/colab/max_iters_500/model_499.pt --episodes 10",
+  "inference_execution_environment": "Локальный CPU-контейнер, по принятому порядку оценки и пути в логе.",
+  "delta_success_rate": -0.2,
+  "delta_success_rate_percentage_points": -20,
+  "success_threshold_m": 0.05,
+  "grasps": 10,
+  "grasp_height_threshold_m": 0.2,
+  "mean_inference_reward": 1277.54,
+  "episodes": [
+    {
+      "episode": 1,
+      "reward": 1345.22,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.031,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 2,
+      "reward": 1454.79,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.017,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 3,
+      "reward": 1332.0,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.037,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 4,
+      "reward": 1109.43,
+      "grasped_above_threshold": true,
+      "success": false,
+      "final_distance_m": 0.1,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 5,
+      "reward": 1373.54,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.036,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 6,
+      "reward": 1474.48,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.033,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 7,
+      "reward": 526.48,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.04,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 8,
+      "reward": 1258.31,
+      "grasped_above_threshold": true,
+      "success": false,
+      "final_distance_m": 0.052,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 9,
+      "reward": 1432.65,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.021,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 10,
+      "reward": 1468.53,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.017,
+      "success_threshold_m": 0.05
+    }
+  ],
+  "hypothesis_check": {
+    "training_reward_decreased": true,
+    "training_time_decreased": true,
+    "success_rate_decreased_in_evaluation": true
+  },
+  "runner_configuration_file": "configs/max_iters_500.json",
+  "visual_observation_source": "Демонстрационное видео из трёх эпизодов.",
+  "tensorboard_curve": {
+    "copied_event_file": "events/max_iters_500/events.out.tfevents.1796349051.1d7d31858cb2.33878.1",
+    "curve_file": "curves/max_iters_500.csv",
+    "reward_point_count": 497,
+    "first_iteration": 3,
+    "last_iteration": 499,
+    "last_reward_full_precision": 1220.0916748046875,
+    "crc32c_verified": true,
+    "last_50_mean": 1162.9170141601562,
+    "last_50_std": 31.292315399761595
+  },
+  "checkpoint_artifact": {
+    "file": "checkpoints/max_iters_500/model_499.pt",
+    "bytes": 4799403,
+    "sha256": "d56fea7cd091258d49abf2966b65d262e866b08b3ffa7a42e1ef5543440ab47f",
+    "inference_command": "python3 inference.py --checkpoint results/colab/checkpoints/max_iters_500/model_499.pt --episodes 10"
+  },
+  "demonstration_video": {
+    "file": "videos/max_iters_500.mp4",
+    "bytes": 397867,
+    "sha256": "e2cdc0995058ec9000d0f2fcdb3011c019031b855ecfd70b718229696e9c5a6b",
+    "duration_seconds": 9.12,
+    "demonstration_episodes": 3
+  },
+  "hypothesis": "Сокращение числа итераций до 500 уменьшит время обучения. Финальная награда и SR могут снизиться, если к итерации 500 политика ещё совершенствовалась; при раннем плато качество может остаться близким к baseline."
+}
