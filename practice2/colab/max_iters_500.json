@@ -147,7 +147,7 @@
     "file": "checkpoints/max_iters_500/model_499.pt",
     "bytes": 4799403,
     "sha256": "d56fea7cd091258d49abf2966b65d262e866b08b3ffa7a42e1ef5543440ab47f",
-    "inference_command": "python3 inference.py --checkpoint results/colab/checkpoints/max_iters_500/model_499.pt --episodes 10"
+    "inference_command": "python3 inference.py --checkpoint practice2/colab/checkpoints/max_iters_500/model_499.pt --episodes 10"
   },
   "demonstration_video": {
     "file": "videos/max_iters_500.mp4",

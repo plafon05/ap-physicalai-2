@@ -1,0 +1,61 @@
+{
+  "reward_tag": "Train/mean_reward",
+  "selection": "Для каждого эксперимента выбран завершённый запуск, финальная итерация и награда которого совпадают с ноутбуком обучения.",
+  "runs": {
+    "baseline": {
+      "copied_event_file": "events/baseline/events.out.tfevents.1796343115.1d7d31858cb2.9378.0",
+      "curve_file": "curves/baseline.csv",
+      "reward_point_count": 1000,
+      "first_iteration": 1,
+      "last_iteration": 1000,
+      "last_reward_full_precision": 1389.4447021484375,
+      "crc32c_verified": true,
+      "last_50_mean": 1379.3106420898437,
+      "last_50_std": 22.93231341696564
+    },
+    "max_iters_500": {
+      "copied_event_file": "events/max_iters_500/events.out.tfevents.1796349051.1d7d31858cb2.33878.1",
+      "curve_file": "curves/max_iters_500.csv",
+      "reward_point_count": 497,
+      "first_iteration": 3,
+      "last_iteration": 499,
+      "last_reward_full_precision": 1220.0916748046875,
+      "crc32c_verified": true,
+      "last_50_mean": 1162.9170141601562,
+      "last_50_std": 31.292315399761595
+    },
+    "box_target_strong": {
+      "copied_event_file": "events/box_target_strong/events.out.tfevents.1796400133.1cba602c4727.367.0",
+      "curve_file": "curves/box_target_strong.csv",
+      "reward_point_count": 1000,
+      "first_iteration": 1,
+      "last_iteration": 1000,
+      "last_reward_full_precision": 1005.4525146484375,
+      "crc32c_verified": true,
+      "last_50_mean": 1042.4410656738282,
+      "last_50_std": 26.249341406087847
+    },
+    "qpos_strong": {
+      "copied_event_file": "events/qpos_strong/events.out.tfevents.1796405759.1cba602c4727.26480.0",
+      "curve_file": "curves/qpos_strong.csv",
+      "reward_point_count": 998,
+      "first_iteration": 3,
+      "last_iteration": 1000,
+      "last_reward_full_precision": 4534.701171875,
+      "crc32c_verified": true,
+      "last_50_mean": 4534.12140625,
+      "last_50_std": 0.4011419061537708
+    },
+    "gripper_box_zero": {
+      "copied_event_file": "events/gripper_box_zero/events.out.tfevents.1796416760.0942dd430e40.2447.0",
+      "curve_file": "curves/gripper_box_zero.csv",
+      "reward_point_count": 998,
+      "first_iteration": 3,
+      "last_iteration": 1000,
+      "last_reward_full_precision": 81.5408935546875,
+      "crc32c_verified": true,
+      "last_50_mean": 81.53218231201171,
+      "last_50_std": 0.01029554835103066
+    }
+  }
+}

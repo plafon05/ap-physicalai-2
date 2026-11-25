@@ -133,7 +133,7 @@
     "file": "checkpoints/baseline/model_1000.pt",
     "bytes": 4799477,
     "sha256": "e3882bfc4538cfc7350cc36241877172381c322cb212a13103c986b3568e2b68",
-    "inference_command": "python3 inference.py --checkpoint results/colab/checkpoints/baseline/model_1000.pt --episodes 10"
+    "inference_command": "python3 inference.py --checkpoint practice2/colab/checkpoints/baseline/model_1000.pt --episodes 10"
   },
   "demonstration_video": {
     "file": "videos/baseline.mp4",

@@ -212,5 +212,5 @@ logs/
 *.pt
 
 # Final artifacts for Practice 2
-!results/colab/checkpoints/**/*.pt
-!results/colab/videos/*.mp4
+!practice2/colab/checkpoints/**/*.pt
+!practice2/colab/videos/*.mp4

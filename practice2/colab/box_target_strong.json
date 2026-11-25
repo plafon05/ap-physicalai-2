@@ -153,7 +153,7 @@
     "file": "checkpoints/box_target_strong/model_1000.pt",
     "bytes": 4799477,
     "sha256": "1487de01f4a96749b5bf53e8c6281af90487fab75e495ea5c56634af583a6923",
-    "inference_command": "python3 inference.py --checkpoint results/colab/checkpoints/box_target_strong/model_1000.pt --episodes 10"
+    "inference_command": "python3 inference.py --checkpoint practice2/colab/checkpoints/box_target_strong/model_1000.pt --episodes 10"
   },
   "demonstration_video": {
     "file": "videos/box_target_strong.mp4",
