@@ -1,0 +1,26 @@
+{
+  "experiment": "gripper_box_zero",
+  "execution_environment": "Google Colab",
+  "research_question": "Как исключение поощрения близости захвата к кубу повлияет на обучение и успешность доставки?",
+  "baseline_reference": "baseline.json",
+  "changed_parameter": "env_cfg.reward_config.scales.gripper_box",
+  "baseline_value": 4.0,
+  "experiment_value": 0.0,
+  "fixed_settings": {
+    "NUM_ENVS": 4096,
+    "MAX_ITERS": 1001,
+    "SEED": 1,
+    "RESUME": null,
+    "DEVICE": "cuda:0"
+  },
+  "other_reward_weights": {
+    "box_target": 8.0,
+    "robot_target_qpos": 0.3,
+    "no_floor_collision": 0.25
+  },
+  "hypothesis": "Если обнулить gripper_box, ожидается снижение финального mean_reward обучения ниже 1389,44 и снижение SR ниже 10/10 относительно GPU-baseline, поскольку исчезает прямое поощрение подхода захвата к кубу, а box_target начинает действовать после достижения куба.",
+  "expected_training_mean_reward_direction": "Снижение относительно 1389,44.",
+  "expected_success_rate_direction": "Снижение относительно 10/10.",
+  "parameter_group": "Вес основной компоненты награды, среда/задача.",
+  "verification": "Оценить финальный mean_reward на последней итерации и SR на 10 эпизодах с теми же настройками инференса. Проверить направления изменений отдельно по каждой метрике."
+}

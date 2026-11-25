@@ -1,0 +1,166 @@
+{
+  "experiment": "gripper_box_zero",
+  "execution_environment": "Google Colab",
+  "environment": "PandaPickCube",
+  "source_notebook": "gripper_box_zero.ipynb",
+  "code_changes": "EXP_NAME = \"gripper_box_zero\"\nNUM_ENVS = 4096\nMAX_ITERS = 1001\nenv_cfg.reward_config.scales.gripper_box = 0.0",
+  "training_command": null,
+  "training_entry_point": "Ячейка обучения в Colab, логика train.py встроена в ноутбук.",
+  "changed_parameter": "env_cfg.reward_config.scales.gripper_box",
+  "baseline_value": 4.0,
+  "experiment_value": 0.0,
+  "device": "cuda:0",
+  "num_envs": 4096,
+  "max_iters": 1001,
+  "training_seed": 1,
+  "resume": null,
+  "reward_weight_overrides_in_training_cell": {
+    "gripper_box": 0.0
+  },
+  "reward_weights_recorded_in_log": {
+    "box_target": 8.0,
+    "gripper_box": 0.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 0.3
+  },
+  "training_completed": true,
+  "last_logged_iteration": 1000,
+  "total_environment_steps": 164003840,
+  "final_training_mean_reward": 81.54,
+  "training_time_seconds": 3973,
+  "training_time_minutes_reported": 66.2,
+  "delta_training_mean_reward": -1307.9,
+  "delta_training_mean_reward_percent": -94.13,
+  "delta_training_time_seconds": -522,
+  "delta_training_time_percent": -11.61,
+  "training_log": "console/train_gripper_box_zero.txt",
+  "checkpoint_evaluated": "logs/colab/gripper_box_zero/model_1000.pt",
+  "inference_command": "python3 inference.py --checkpoint logs/colab/gripper_box_zero/model_1000.pt --episodes 10",
+  "inference_execution_environment": "Локальный CPU-контейнер, по принятому порядку оценки и пути в логе.",
+  "evaluation_episodes": 10,
+  "successes": 0,
+  "success_rate": 0.0,
+  "delta_success_rate": -1.0,
+  "delta_success_rate_percentage_points": -100,
+  "success_threshold_m": 0.05,
+  "grasps": 0,
+  "grasp_height_threshold_m": 0.2,
+  "mean_inference_reward": 106.55,
+  "behavior_from_log": "По логу куб не поднимался выше порога захвата 0,2 м ни в одном из 10 эпизодов. Доставка не зарегистрирована.",
+  "visual_observation": "В трёх демонстрационных эпизодах рука остаётся почти неподвижной в исходной позе. Подхода к кубу, захвата и подъёма в демонстрационных эпизодах не наблюдается.",
+  "inference_log": "console/inference_gripper_box_zero_gpu.txt",
+  "episodes": [
+    {
+      "episode": 1,
+      "reward": 106.71,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.228,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 2,
+      "reward": 105.49,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.387,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 3,
+      "reward": 111.18,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.425,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 4,
+      "reward": 108.46,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.373,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 5,
+      "reward": 100.19,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.397,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 6,
+      "reward": 108.0,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.298,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 7,
+      "reward": 105.32,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.363,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 8,
+      "reward": 108.39,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.436,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 9,
+      "reward": 111.84,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.389,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 10,
+      "reward": 99.92,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.384,
+      "success_threshold_m": 0.05
+    }
+  ],
+  "hypothesis_check": {
+    "expected_training_reward_decrease_observed": true,
+    "expected_success_rate_decrease_observed": true
+  },
+  "comparison_note": "При обнулении gripper_box финальный mean_reward обучения снизился с 1389,44 до 81,54, а SR с 10/10 до 0/10. Гипотеза о снижении обеих метрик подтвердилась в данном сравнении. Награда обучения вычислялась по изменённой функции; отсутствие успешных доставок подтверждено одинаковым критерием SR. Результат согласуется с ролью gripper_box как поощрения подхода к кубу, предшествующего активации box_target.",
+  "runner_configuration_file": "configs/gripper_box_zero.json",
+  "visual_observation_source": "Демонстрационное видео из трёх эпизодов.",
+  "tensorboard_curve": {
+    "copied_event_file": "events/gripper_box_zero/events.out.tfevents.1796416760.0942dd430e40.2447.0",
+    "curve_file": "curves/gripper_box_zero.csv",
+    "reward_point_count": 998,
+    "first_iteration": 3,
+    "last_iteration": 1000,
+    "last_reward_full_precision": 81.5408935546875,
+    "crc32c_verified": true,
+    "last_50_mean": 81.53218231201171,
+    "last_50_std": 0.01029554835103066
+  },
+  "checkpoint_artifact": {
+    "file": "checkpoints/gripper_box_zero/model_1000.pt",
+    "bytes": 4799477,
+    "sha256": "f28f649282df8aeeeb01433dd0bb9e4bad4abba873264f75b5c99051ef5e6773",
+    "inference_command": "python3 inference.py --checkpoint results/colab/checkpoints/gripper_box_zero/model_1000.pt --episodes 10"
+  },
+  "demonstration_video": {
+    "file": "videos/gripper_box_zero.mp4",
+    "bytes": 119424,
+    "sha256": "2ff7fcfa1458f4ea3acf792940af5c704d1969e009c27bce6daa6ee96b514c44",
+    "duration_seconds": 9.12,
+    "demonstration_episodes": 3
+  },
+  "hypothesis": "Если обнулить gripper_box, ожидается снижение финального mean_reward обучения ниже 1389,44 и снижение SR ниже 10/10 относительно GPU-baseline, поскольку исчезает прямое поощрение подхода захвата к кубу, а box_target начинает действовать после достижения куба."
+}
