@@ -1,0 +1,145 @@
+{
+  "experiment": "baseline",
+  "execution_environment": "Google Colab",
+  "environment": "PandaPickCube",
+  "source_notebook": "baseline.ipynb",
+  "code_changes": "EXP_NAME = \"baseline\"\nNUM_ENVS = 4096\nMAX_ITERS = 1001",
+  "training_command": null,
+  "training_entry_point": "Ячейка обучения в Colab, логика train.py встроена в ноутбук.",
+  "device": "cuda:0",
+  "gpu_model_from_notebook_output": "Tesla T4",
+  "num_envs": 4096,
+  "max_iters": 1001,
+  "training_seed": 1,
+  "resume": null,
+  "reward_weight_overrides_in_training_cell": {},
+  "reward_weights_recorded_in_log": null,
+  "training_completed": true,
+  "last_logged_iteration": 1000,
+  "total_environment_steps": 164003840,
+  "final_training_mean_reward": 1389.44,
+  "training_time_seconds": 4495,
+  "training_time_minutes_reported": 74.9,
+  "evaluation_episodes": 10,
+  "successes": 10,
+  "success_rate": 1.0,
+  "behavior_from_log": "По логу куб поднят выше порога 0,2 м во всех 10 эпизодах. Во всех эпизодах итоговое расстояние до цели меньше 0,05 м.",
+  "visual_observation": "В трёх демонстрационных эпизодах рука опускает захват к кубу, захватывает его, поднимает и переносит к красной целевой области. В конце эпизодов удерживает куб в поднятом положении.",
+  "training_log": "console/train_baseline.txt",
+  "inference_log": "console/inference_baseline_gpu.txt",
+  "checkpoint_evaluated": "logs/colab/baseline/model_1000.pt",
+  "inference_command": "python3 inference.py --checkpoint logs/colab/baseline/model_1000.pt --episodes 10",
+  "inference_execution_environment": "Локальный CPU-контейнер, по сообщению пользователя и пути в логе.",
+  "success_threshold_m": 0.05,
+  "grasps": 10,
+  "grasp_height_threshold_m": 0.2,
+  "mean_inference_reward": 1506.2,
+  "episodes": [
+    {
+      "episode": 1,
+      "reward": 1490.64,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.007,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 2,
+      "reward": 1576.89,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.007,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 3,
+      "reward": 1527.29,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.004,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 4,
+      "reward": 1261.89,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.026,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 5,
+      "reward": 1586.65,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.007,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 6,
+      "reward": 1620.7,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.008,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 7,
+      "reward": 1524.02,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.004,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 8,
+      "reward": 1355.72,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.013,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 9,
+      "reward": 1524.88,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.006,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 10,
+      "reward": 1593.38,
+      "grasped_above_threshold": true,
+      "success": true,
+      "final_distance_m": 0.005,
+      "success_threshold_m": 0.05
+    }
+  ],
+  "runner_configuration_file": "configs/baseline.json",
+  "visual_observation_source": "Демонстрационное видео из трёх эпизодов.",
+  "tensorboard_curve": {
+    "copied_event_file": "events/baseline/events.out.tfevents.1796343115.1d7d31858cb2.9378.0",
+    "curve_file": "curves/baseline.csv",
+    "reward_point_count": 1000,
+    "first_iteration": 1,
+    "last_iteration": 1000,
+    "last_reward_full_precision": 1389.4447021484375,
+    "crc32c_verified": true,
+    "last_50_mean": 1379.3106420898437,
+    "last_50_std": 22.93231341696564
+  },
+  "checkpoint_artifact": {
+    "file": "checkpoints/baseline/model_1000.pt",
+    "bytes": 4799477,
+    "sha256": "e3882bfc4538cfc7350cc36241877172381c322cb212a13103c986b3568e2b68",
+    "inference_command": "python3 inference.py --checkpoint results/colab/checkpoints/baseline/model_1000.pt --episodes 10"
+  },
+  "demonstration_video": {
+    "file": "videos/baseline.mp4",
+    "bytes": 329034,
+    "sha256": "6bb003366d70188775c5c65d0436db9acb3dd77f00038e69c70ad57ff4c6f669",
+    "duration_seconds": 9.12,
+    "demonstration_episodes": 3
+  }
+}
