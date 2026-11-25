@@ -1,0 +1,166 @@
+{
+  "experiment": "qpos_strong",
+  "execution_environment": "Google Colab",
+  "environment": "PandaPickCube",
+  "code_changes": "EXP_NAME = \"qpos_strong\"\nNUM_ENVS = 4096\nMAX_ITERS = 1001\nenv_cfg.reward_config.scales.robot_target_qpos = 30.0",
+  "training_command": null,
+  "training_completed": true,
+  "final_training_mean_reward": 4534.7,
+  "training_time_seconds": 3814,
+  "training_time_minutes_reported": 63.6,
+  "reward_weights_recorded_in_log": {
+    "box_target": 8.0,
+    "gripper_box": 4.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 30.0
+  },
+  "training_log": "console/train_qpos_strong.txt",
+  "checkpoint_evaluated": "logs/colab/qpos_strong/model_1000.pt",
+  "inference_command": "python3 inference.py --checkpoint logs/colab/qpos_strong/model_1000.pt --episodes 10",
+  "inference_execution_environment": "Локальный CPU-контейнер, по принятому порядку оценки и пути в логе.",
+  "evaluation_episodes": 10,
+  "successes": 0,
+  "success_rate": 0.0,
+  "delta_success_rate": -1.0,
+  "delta_success_rate_percentage_points": -100,
+  "success_threshold_m": 0.05,
+  "grasps": 0,
+  "grasp_height_threshold_m": 0.2,
+  "mean_inference_reward": 106.94,
+  "behavior_from_log": "По логу куб не поднимался выше порога захвата 0,2 м ни в одном из 10 эпизодов. Доставка не зарегистрирована.",
+  "visual_observation": "В трёх демонстрационных эпизодах рука остаётся практически неподвижной в исходной позе. Подхода к кубу, захвата и подъёма в демонстрационных эпизодах не наблюдается.",
+  "inference_log": "console/inference_qpos_strong_gpu.txt",
+  "episodes": [
+    {
+      "episode": 1,
+      "reward": 106.91,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.228,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 2,
+      "reward": 106.16,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.387,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 3,
+      "reward": 110.15,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.425,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 4,
+      "reward": 109.55,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.373,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 5,
+      "reward": 101.04,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.397,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 6,
+      "reward": 108.11,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.298,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 7,
+      "reward": 104.83,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.363,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 8,
+      "reward": 108.53,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.436,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 9,
+      "reward": 113.46,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.389,
+      "success_threshold_m": 0.05
+    },
+    {
+      "episode": 10,
+      "reward": 100.64,
+      "grasped_above_threshold": false,
+      "success": false,
+      "final_distance_m": 0.384,
+      "success_threshold_m": 0.05
+    }
+  ],
+  "hypothesis_check": {
+    "expected_training_reward_increase_observed": true,
+    "expected_low_success_rate_observed": true
+  },
+  "comparison_note": "При robot_target_qpos = 30.0 финальный mean_reward обучения вырос с 1389,44 до 4534,70, а SR снизился с 10/10 до 0/10. Пользователь наблюдал отсутствие подхода к кубу. Это соответствует гипотезе о доминировании награды за близость руки к стартовой позе. Высокое значение награды в изменённой задаче сопровождается отсутствием успешных доставок по независимому критерию SR.",
+  "source_notebook": "qpos_strong.ipynb",
+  "training_entry_point": "Ячейка обучения в Colab, логика train.py встроена в ноутбук.",
+  "changed_parameter": "env_cfg.reward_config.scales.robot_target_qpos",
+  "baseline_value": 0.3,
+  "experiment_value": 30.0,
+  "device": "cuda:0",
+  "num_envs": 4096,
+  "max_iters": 1001,
+  "training_seed": 1,
+  "resume": null,
+  "reward_weight_overrides_in_training_cell": {
+    "robot_target_qpos": 30.0
+  },
+  "last_logged_iteration": 1000,
+  "total_environment_steps": 164003840,
+  "delta_training_mean_reward": 3145.26,
+  "delta_training_mean_reward_percent": 226.37,
+  "delta_training_time_seconds": -681,
+  "delta_training_time_percent": -15.15,
+  "runner_configuration_file": "configs/qpos_strong.json",
+  "visual_observation_source": "Демонстрационное видео из трёх эпизодов.",
+  "tensorboard_curve": {
+    "copied_event_file": "events/qpos_strong/events.out.tfevents.1796405759.1cba602c4727.26480.0",
+    "curve_file": "curves/qpos_strong.csv",
+    "reward_point_count": 998,
+    "first_iteration": 3,
+    "last_iteration": 1000,
+    "last_reward_full_precision": 4534.701171875,
+    "crc32c_verified": true,
+    "last_50_mean": 4534.12140625,
+    "last_50_std": 0.4011419061537708
+  },
+  "checkpoint_artifact": {
+    "file": "checkpoints/qpos_strong/model_1000.pt",
+    "bytes": 4799477,
+    "sha256": "0c09f635e7c486a5c6b849d772f9d26fea081cd90b200f2001b5669e9b58965d",
+    "inference_command": "python3 inference.py --checkpoint results/colab/checkpoints/qpos_strong/model_1000.pt --episodes 10"
+  },
+  "demonstration_video": {
+    "file": "videos/qpos_strong.mp4",
+    "bytes": 103896,
+    "sha256": "cb45ede94bbd67302c845a67433235ffe562353b576d1586c9b8659e96b84a28",
+    "duration_seconds": 9.12,
+    "demonstration_episodes": 3
+  },
+  "hypothesis": "Усиление robot_target_qpos с 0.3 до 30.0 сделает удержание руки в стартовой позе доминирующим источником награды. Ожидается повышение абсолютного mean_reward относительно GPU-baseline, уменьшение активности руки и снижение SR вплоть до 0/10."
+}
